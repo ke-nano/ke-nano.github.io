@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nano.moriagaruroulette.app",
+      "sha256_cert_fingerprints": [
+        "0F:D7:0D:12:D0:8B:00:0E:39:D6:88:EC:47:F3:FC:8E:1B:D0:35:EF:A4:1B:B5:3F:D3:87:7B:6D:54:11:9B:36"
+      ]
+    }
+  }
+]
