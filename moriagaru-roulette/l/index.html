@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>もりあがるーれっと！ のリスト</title>
+<style>
+  :root {
+    --bg: #f4efe6; --surface: #fffdf8; --text: #2a2620; --sub: #6b645a;
+    --line: #d9d1c3; --accent: #a9492f; --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0f13; --surface: #1a1c22; --text: #f3f1ea; --sub: #b3ada2;
+      --line: #34363d; --accent: #ffd23f; --on-accent: #14151a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    display: flex; justify-content: center; padding: 40px 20px;
+  }
+  main { width: 100%; max-width: 420px; }
+  h1 { font-size: 26px; font-weight: 900; margin: 0 0 6px; }
+  .lead { font-size: 13px; color: var(--sub); margin: 0 0 28px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 22px; padding: 22px 20px;
+  }
+  .card p { font-size: 15px; line-height: 1.7; margin: 0 0 18px; word-break: auto-phrase; }
+  .stores { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 700;
+    font-size: 17px; padding: 14px 16px; border-radius: 999px; border: 1.5px solid var(--line);
+    color: var(--text); background: transparent; cursor: pointer; font-family: inherit; width: 100%;
+  }
+  .btn--main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .btn--soon { border-style: dashed; color: var(--sub); cursor: default; }
+  .help { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 24px 0 12px; word-break: auto-phrase; }
+  .done { font-size: 13px; color: var(--sub); text-align: center; min-height: 1.6em; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t-title">リストが届きました</h1>
+  <p class="lead">もりあがるーれっと！</p>
+  <div class="card">
+    <p id="t-body">このリンクは、抽選アプリ「もりあがるーれっと！」の候補のリストです。アプリを入れてから、もう一度このリンクを押すと、リストが読み込まれます。</p>
+    <div class="stores">
+      <a class="btn btn--main" id="t-play"
+         href="https://play.google.com/store/apps/details?id=com.nano.moriagaruroulette.app">Google Play で見る</a>
+      <span class="btn btn--soon" id="t-ios" aria-disabled="true">App Store（準備中）</span>
+    </div>
+  </div>
+  <p class="help" id="t-help">アプリを入れたのに開かないときは、下のボタンでリンクをコピーして、アプリのホームの右上「リンクを貼り付けて読み込む」から読み込んでください。</p>
+  <button class="btn" id="copy" type="button">リンクをコピーする</button>
+  <p class="done" id="done" role="status"></p>
+</main>
+<script>
+  // リストの中身は # のあと（この住所の一部）にだけあり、どこにも送らない
+  (function () {
+    var en = !/^ja\b/.test(navigator.language || '');
+    var t = {
+      title: en ? 'You got a list' : 'リストが届きました',
+      body: en
+        ? 'This link is a list of names for the draw app “Moriagaru Roulette!”. Install the app, then tap this link again to load the list.'
+        : null,
+      play: en ? 'View on Google Play' : null,
+      ios: en ? 'App Store (coming soon)' : null,
+      help: en
+        ? 'If the app doesn’t open, copy the link below and use “Paste a link” at the top right of the app’s home screen.'
+        : null,
+      copy: en ? 'Copy link' : null,
+      done: en ? 'Link copied' : 'リンクをコピーしました'
+    };
+    function set(id, s) { if (s) document.getElementById(id).textContent = s; }
+    if (en) {
+      document.documentElement.lang = 'en';
+      document.title = 'Moriagaru Roulette! list';
+      set('t-title', t.title); set('t-body', t.body); set('t-play', t.play);
+      set('t-ios', t.ios); set('t-help', t.help); set('copy', t.copy);
+    }
+    document.getElementById('copy').addEventListener('click', function () {
+      var url = location.href;
+      var show = function () { document.getElementById('done').textContent = t.done; };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(show);
+      } else {
+        var a = document.createElement('textarea');
+        a.value = url; document.body.appendChild(a); a.select();
+        document.execCommand('copy'); document.body.removeChild(a); show();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
