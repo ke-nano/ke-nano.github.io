@@ -65,7 +65,7 @@
     var t = {
       title: en ? 'You got a list' : 'リストが届きました',
       body: en
-        ? 'This link is a list of names for the draw app “Moriagaru Roulette!”. Install the app, then tap this link again to load the list.'
+        ? 'This link is a list of names for the draw app “MoriagaRoulette!”. Install the app, then tap this link again to load the list.'
         : null,
       play: en ? 'View on Google Play' : null,
       ios: en ? 'App Store (coming soon)' : null,
@@ -78,7 +78,7 @@
     function set(id, s) { if (s) document.getElementById(id).textContent = s; }
     if (en) {
       document.documentElement.lang = 'en';
-      document.title = 'Moriagaru Roulette! list';
+      document.title = 'MoriagaRoulette! list';
       set('t-title', t.title); set('t-body', t.body); set('t-play', t.play);
       set('t-ios', t.ios); set('t-help', t.help); set('copy', t.copy);
     }
