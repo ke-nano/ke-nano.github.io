@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["T3C8XM684F.com.nano.moriagaruroulette.app"],
+        "components": [
+          { "/": "/moriagaru-roulette/l/*", "comment": "もりあがるーれっと！のリストのリンク" }
+        ]
+      }
+    ]
+  }
+}
