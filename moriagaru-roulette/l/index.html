@@ -51,7 +51,8 @@
     <div class="stores">
       <a class="btn btn--main" id="t-play"
          href="https://play.google.com/store/apps/details?id=com.nano.moriagaruroulette.app">Google Play で見る</a>
-      <span class="btn btn--soon" id="t-ios" aria-disabled="true">App Store（準備中）</span>
+      <a class="btn" id="t-ios"
+         href="https://apps.apple.com/app/id6839710736">App Store で見る</a>
     </div>
   </div>
   <p class="help" id="t-help">アプリを入れたのに開かないときは、下のボタンでリンクをコピーして、アプリのホームの右上「リンクを貼り付けて読み込む」から読み込んでください。</p>
@@ -68,7 +69,7 @@
         ? 'This link is a list of names for the draw app “MoriagaRoulette!”. Install the app, then tap this link again to load the list.'
         : null,
       play: en ? 'View on Google Play' : null,
-      ios: en ? 'App Store (coming soon)' : null,
+      ios: en ? 'View on the App Store' : null,
       help: en
         ? 'If the app doesn’t open, copy the link below and use “Paste a link” at the top right of the app’s home screen.'
         : null,
@@ -76,6 +77,15 @@
       done: en ? 'Link copied' : 'リンクをコピーしました'
     };
     function set(id, s) { if (s) document.getElementById(id).textContent = s; }
+    // iPhone・iPad で開いたときは App Store を目立つボタンにして、先に並べる
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      var ios = document.getElementById('t-ios');
+      var play = document.getElementById('t-play');
+      ios.classList.add('btn--main');
+      play.classList.remove('btn--main');
+      ios.parentNode.insertBefore(ios, play);
+    }
     if (en) {
       document.documentElement.lang = 'en';
       document.title = 'MoriagaRoulette! list';
