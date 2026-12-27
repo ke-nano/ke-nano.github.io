@@ -5,7 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.nano.moriagaruroulette.app",
       "sha256_cert_fingerprints": [
-        "0F:D7:0D:12:D0:8B:00:0E:39:D6:88:EC:47:F3:FC:8E:1B:D0:35:EF:A4:1B:B5:3F:D3:87:7B:6D:54:11:9B:36"
+        "0F:D7:0D:12:D0:8B:00:0E:39:D6:88:EC:47:F3:FC:8E:1B:D0:35:EF:A4:1B:B5:3F:D3:87:7B:6D:54:11:9B:36",
+        "1D:D8:AE:B3:92:AE:41:52:13:4A:20:13:B7:42:3C:24:2B:C1:38:AE:68:0E:74:7B:8D:17:E3:FF:2C:9B:AA:7D",
+        "8E:53:46:DC:22:A1:4F:BD:B0:11:16:6A:A1:44:91:45:73:A5:BE:1F:62:48:11:7A:41:A2:28:C3:DC:98:FF:79"
       ]
     }
   }
