@@ -7,13 +7,13 @@
 <title>もりあがるーれっと！ のリスト</title>
 <style>
   :root {
-    --bg: #f4efe6; --surface: #fffdf8; --text: #2a2620; --sub: #6b645a;
-    --line: #d9d1c3; --accent: #a9492f; --on-accent: #ffffff;
+    --bg: #f4efe6; --surface: #fffdf8; --fill: #e9e1d3; --text: #2a2620; --sub: #6b645a;
+    --accent: #a9492f; --on-accent: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0e0f13; --surface: #1a1c22; --text: #f3f1ea; --sub: #b3ada2;
-      --line: #34363d; --accent: #ffd23f; --on-accent: #14151a;
+      --bg: #0e0f13; --surface: #1a1c22; --fill: #262830; --text: #f3f1ea; --sub: #b3ada2;
+      --accent: #ffd23f; --on-accent: #14151a;
     }
   }
   * { box-sizing: border-box; }
@@ -24,22 +24,30 @@
   }
   main { width: 100%; max-width: 420px; }
   h1 { font-size: 26px; font-weight: 900; margin: 0 0 6px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 36px 0 8px; }
+  p { word-break: auto-phrase; }
   .lead { font-size: 13px; color: var(--sub); margin: 0 0 28px; }
+  /* アプリを入れている人の段：面の色と柔らかい影でまとめ、主ボタンは1つだけ */
   .card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 22px; padding: 22px 20px;
+    background: var(--surface); border-radius: 22px; padding: 22px 20px;
+    box-shadow: 0 1px 2px rgba(42, 38, 32, .06), 0 8px 24px rgba(42, 38, 32, .06);
   }
-  .card p { font-size: 15px; line-height: 1.7; margin: 0 0 18px; word-break: auto-phrase; }
-  .stores { display: flex; flex-direction: column; gap: 12px; }
+  .card p { font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .note { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 14px 0 0; }
+  .body { font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
+  .stores { display: flex; flex-direction: column; gap: 10px; }
   .btn {
     display: block; text-align: center; text-decoration: none; font-weight: 700;
-    font-size: 17px; padding: 14px 16px; border-radius: 999px; border: 1.5px solid var(--line);
-    color: var(--text); background: transparent; cursor: pointer; font-family: inherit; width: 100%;
+    font-size: 16px; padding: 14px 16px; border-radius: 999px; border: 0;
+    color: var(--text); background: var(--fill); cursor: pointer; font-family: inherit; width: 100%;
+    transition: transform .12s ease, filter .12s ease;
   }
-  .btn--main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-  .btn--soon { border-style: dashed; color: var(--sub); cursor: default; }
-  .help { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 24px 0 12px; word-break: auto-phrase; }
+  .btn:active { transform: scale(.97); filter: brightness(.95); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .btn--main { background: var(--accent); color: var(--on-accent); font-size: 18px; padding: 16px; }
+  .help { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 32px 0 10px; }
   .done { font-size: 13px; color: var(--sub); text-align: center; min-height: 1.6em; margin: 8px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 </style>
 </head>
 <body>
@@ -47,50 +55,62 @@
   <h1 id="t-title">リストが届きました</h1>
   <p class="lead">もりあがるーれっと！</p>
   <div class="card">
-    <p id="t-body">このリンクは、抽選アプリ「もりあがるーれっと！」の候補のリストです。アプリを入れてから、もう一度このリンクを押すと、リストが読み込まれます。</p>
-    <div class="stores">
-      <a class="btn btn--main" id="t-play"
-         href="https://play.google.com/store/apps/details?id=com.nano.moriagaruroulette.app">Google Play で見る</a>
-      <a class="btn" id="t-ios"
-         href="https://apps.apple.com/app/id6839710736">App Store で見る</a>
-    </div>
+    <p id="t-body">抽選アプリ「もりあがるーれっと！」の候補のリストです。アプリを入れている人は、下のボタンで開くとリストを読み込めます。</p>
+    <a class="btn btn--main" id="open" href="moriagaruroulette://l/">アプリで開く</a>
+    <p class="note" id="t-open-note">開かないときは、アプリを最新にしてからもう一度押してください。</p>
   </div>
-  <p class="help" id="t-help">アプリを入れたのに開かないときは、下のボタンでリンクをコピーして、アプリのホームの右上「リンクを貼り付けて読み込む」から読み込んでください。</p>
+
+  <h2 id="t-new">まだアプリを入れていない人</h2>
+  <p class="body" id="t-new-body">アプリを入れてから、もう一度このリンクを押して「アプリで開く」を押してください。</p>
+  <div class="stores">
+    <a class="btn" id="t-play"
+       href="https://play.google.com/store/apps/details?id=com.nano.moriagaruroulette.app">Google Play で見る</a>
+    <a class="btn" id="t-ios"
+       href="https://apps.apple.com/app/id6839710736">App Store で見る</a>
+  </div>
+
+  <p class="help" id="t-help">それでも開かないときは、下のボタンでリンクをコピーして、アプリのホームの右上「リンクを貼り付けて読み込む」から読み込んでください。</p>
   <button class="btn" id="copy" type="button">リンクをコピーする</button>
   <p class="done" id="done" role="status"></p>
 </main>
 <script>
   // リストの中身は # のあと（この住所の一部）にだけあり、どこにも送らない
   (function () {
+    // 「アプリで開く」：アプリ専用のリンクに、この住所の # から後ろをそのまま付けて渡す。
+    // LINE などアプリの中のブラウザでは、このページの住所ではアプリが開かないため
+    document.getElementById('open').href = 'moriagaruroulette://l/' + location.hash;
+
     var en = !/^ja\b/.test(navigator.language || '');
     var t = {
       title: en ? 'You got a list' : 'リストが届きました',
       body: en
-        ? 'This link is a list of names for the draw app “MoriagaRoulette!”. Install the app, then tap this link again to load the list.'
+        ? 'This is a list of names for the draw app “MoriagaRoulette!”. If you have the app, tap the button below to load the list.'
         : null,
+      open: en ? 'Open in the app' : null,
+      openNote: en ? 'If nothing happens, update the app and tap again.' : null,
+      newTitle: en ? 'Don’t have the app yet?' : null,
+      newBody: en ? 'Install the app, tap this link again, then tap “Open in the app”.' : null,
       play: en ? 'View on Google Play' : null,
       ios: en ? 'View on the App Store' : null,
       help: en
-        ? 'If the app doesn’t open, copy the link below and use “Paste a link” at the top right of the app’s home screen.'
+        ? 'Still not opening? Copy the link below and use “Paste a link” at the top right of the app’s home screen.'
         : null,
       copy: en ? 'Copy link' : null,
       done: en ? 'Link copied' : 'リンクをコピーしました'
     };
     function set(id, s) { if (s) document.getElementById(id).textContent = s; }
-    // iPhone・iPad で開いたときは App Store を目立つボタンにして、先に並べる
+    // iPhone・iPad で開いたときは App Store を先に並べる
     if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
       var ios = document.getElementById('t-ios');
-      var play = document.getElementById('t-play');
-      ios.classList.add('btn--main');
-      play.classList.remove('btn--main');
-      ios.parentNode.insertBefore(ios, play);
+      ios.parentNode.insertBefore(ios, document.getElementById('t-play'));
     }
     if (en) {
       document.documentElement.lang = 'en';
       document.title = 'MoriagaRoulette! list';
-      set('t-title', t.title); set('t-body', t.body); set('t-play', t.play);
-      set('t-ios', t.ios); set('t-help', t.help); set('copy', t.copy);
+      set('t-title', t.title); set('t-body', t.body); set('open', t.open);
+      set('t-open-note', t.openNote); set('t-new', t.newTitle); set('t-new-body', t.newBody);
+      set('t-play', t.play); set('t-ios', t.ios); set('t-help', t.help); set('copy', t.copy);
     }
     document.getElementById('copy').addEventListener('click', function () {
       var url = location.href;
